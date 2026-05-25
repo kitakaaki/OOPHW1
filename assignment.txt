@@ -1,0 +1,54 @@
+作業目標
+使用 Java 實作一個「冒險者任務系統」：
+1. 每位冒險者有自己的屬性（name）及擅長的策略（strategy）
+2. 冒險者須向酒館老闆註冊才能接收任務
+3. 酒館老闆收到任務後須通知所有冒險者
+4. 冒險者會依據任務的類型及擅長的策略（strategy）去判斷是否要接受這個任務
+5. 最後當酒館老闆發佈任務後，輸出哪些角色接收了哪些任務
+⚫ 註：一個任務可以多個人接收，但在我們的範例中是先採用簡單的 1 對 1（1 個人對應
+1 種任務）
+1. Adventurer 介面
+建立 Adventurer 介面並實作（implements）behavior 介面，至少包含：
+void update(Quest quest) →用於判斷是否接收任務
+2. 三位冒險者
+建立以下角色：
+名稱 擅長的策略
+Alice Combat
+Bob Puzzle
+Clara Treasure
+每位角色需有名子與自己擅長的策略（也可自行定義）
+3. Quest 類別
+建立 Quest 類別，包含：
+• 任務類型
+• 任務難度
+• 任務獎勵
+例如：Quest q = new Quest("Combat", 5, 1000);
+4. Strategy Pattern
+建立任務策略介面與不同策略：
+類別 功能
+CombatStrategy 戰鬥任務
+TreasureStrategy 尋寶任務
+PuzzleStrategy 解謎任務
+每個角色需定義自己擅長的任務
+5. Observer Pattern
+建立 TavernMaster 作為 Observer。
+冒險者要接收任務需要先找酒館老闆（TavernMaster）註冊
+任務也由酒館老闆（TavernMaster）發布給所有冒險者
+6. Main 測試程式
+再附檔中有整體架構的程式及已完成的主程式，同學們可以依照需求直接使用我們的模板並
+完成所有程式，或者是可以自行重頭設計程式，但最終結果及架構需正確。
+最終結果如下：
+[通知] 新任務發布:Combat（難度: 3, 報酬: 100 金幣）
+Alice接受了任務（因為偏好 Combat）
+Bob拒絕了任務（偏好不符）
+Clara拒絕了任務（偏好不符）
+
+[通知] 新任務發布:Treasure（難度: 2, 報酬: 150 金幣）
+Alice拒絕了任務（偏好不符）
+Bob拒絕了任務（偏好不符）
+Clara接受了任務（因為偏好 Treasure）
+
+[通知] 新任務發布:Puzzle（難度: 4, 報酬: 80 金幣）
+Alice拒絕了任務（偏好不符）
+Bob接受了任務（因為偏好 Puzzle）
+Clara拒絕了任務（偏好不符）
